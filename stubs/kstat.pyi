@@ -520,10 +520,16 @@ class ZilStats:
     """Bytes written to the slog device for ZIL log blocks."""
     zil_itx_metaslab_slog_alloc: int
     """Bytes allocated from the slog device for ZIL log blocks."""
+    zil_replay_split_merged: int
+    """Deferred-copy writes (WR_NEED_COPY) that were split across log blocks
+    and were replayed whole during ZIL replay."""
+    zil_replay_split_dropped: int
+    """Pieces of split deferred-copy writes that were not replayed during ZIL
+    replay because their write was missing a piece."""
 
     __match_args__: ClassVar[tuple[str, ...]]
-    n_fields: ClassVar[int]           # = 21
-    n_sequence_fields: ClassVar[int]  # = 21
+    n_fields: ClassVar[int]           # = 23
+    n_sequence_fields: ClassVar[int]  # = 23
     n_unnamed_fields: ClassVar[int]   # = 0
     def __replace__(self, **changes: Any) -> Self: ...
 
