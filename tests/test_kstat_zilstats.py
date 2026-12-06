@@ -78,9 +78,9 @@ def test_zilstats_returns_ints():
 
 
 def test_zilstats_field_count():
-    """ZilStats field count must equal ZILSTATS_N_FIELDS (21)."""
+    """ZilStats field count must equal ZILSTATS_N_FIELDS (23)."""
     stats = kstat.get_zilstats()
-    assert len(stats) == 21
+    assert len(stats) == 23
 
 
 def test_zilstats_successive_calls_are_independent():

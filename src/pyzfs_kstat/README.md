@@ -29,7 +29,7 @@ Currently provides:
 | Python name | Source | Description |
 |---|---|---|
 | `get_arcstats()` | `arcstats.c` | Returns an `ArcStats` struct sequence with 147 integer fields |
-| `get_zilstats()` | `zilstats.c` | Returns a `ZilStats` struct sequence with 21 integer fields |
+| `get_zilstats()` | `zilstats.c` | Returns a `ZilStats` struct sequence with 23 integer fields |
 
 ## Exposed types
 
