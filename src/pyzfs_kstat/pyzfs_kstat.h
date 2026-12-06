@@ -37,7 +37,7 @@
  * This constant must stay in sync with ZILSTATS_PATH. The test
  * tests/test_kstat_zilstats.py enforces that invariant in CI.
  */
-#define ZILSTATS_N_FIELDS 21
+#define ZILSTATS_N_FIELDS 23
 
 typedef struct {
     PyTypeObject *arcstats_type;
