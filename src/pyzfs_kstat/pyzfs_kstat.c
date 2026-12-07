@@ -881,6 +881,16 @@ PyDoc_STRVAR(zilstat_itx_metaslab_slog_write__doc__,
 PyDoc_STRVAR(zilstat_itx_metaslab_slog_alloc__doc__,
 "Bytes allocated from the slog device for ZIL log blocks.");
 
+/* Replay of deferred-copy writes split across log blocks */
+
+PyDoc_STRVAR(zilstat_replay_split_merged__doc__,
+"Deferred-copy writes (WR_NEED_COPY) that were split across log blocks "
+"and were replayed whole during ZIL replay.");
+
+PyDoc_STRVAR(zilstat_replay_split_dropped__doc__,
+"Pieces of split deferred-copy writes that were not replayed during ZIL "
+"replay because their write was missing a piece.");
+
 /* -------------------------------------------------------------------------
  * ZilStats struct sequence definition
  *
@@ -912,6 +922,8 @@ static PyStructSequence_Field zilstats_fields[] = {
     {"zil_itx_metaslab_slog_bytes", zilstat_itx_metaslab_slog_bytes__doc__},
     {"zil_itx_metaslab_slog_write", zilstat_itx_metaslab_slog_write__doc__},
     {"zil_itx_metaslab_slog_alloc", zilstat_itx_metaslab_slog_alloc__doc__},
+    {"zil_replay_split_merged", zilstat_replay_split_merged__doc__},
+    {"zil_replay_split_dropped", zilstat_replay_split_dropped__doc__},
     {0},
 };
 
