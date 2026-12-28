@@ -110,6 +110,28 @@ class TestDdtPrune:
         with pytest.raises(TypeError):
             p.ddt_prune(1)
 
+    def test_days_reach_kernel_as_seconds(self, pool):
+        _, p, _ = pool
+        p.ddt_prune(days=14)
+        history = list(p.iter_history(skip_internal=False))
+        assert [
+            rec['in_nvl'] for rec in history
+            if rec.get('ioctl') == 'zpool_ddt_prune'
+        ] == [{'ddt_prune_unit': 1, 'ddt_prune_amount': 1209600}]
+        assert [
+            rec['history command'] for rec in history
+            if 'ddtprune' in rec.get('history command', '')
+        ] == ['truenas-pylibzfs: zpool ddtprune -d 14 testpool_misc']
+
+    def test_percentage_reaches_kernel_unchanged(self, pool):
+        _, p, _ = pool
+        p.ddt_prune(percentage=14)
+        assert [
+            rec['in_nvl']
+            for rec in p.iter_history(skip_internal=False)
+            if rec.get('ioctl') == 'zpool_ddt_prune'
+        ] == [{'ddt_prune_unit': 2, 'ddt_prune_amount': 14}]
+
 
 # ---------------------------------------------------------------------------
 # sync_pool and refresh_stats

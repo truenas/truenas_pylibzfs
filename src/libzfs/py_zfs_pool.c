@@ -356,7 +356,7 @@ PyObject *py_zfs_pool_ddt_prune(PyObject *self,
 				PyObject *kwargs) {
 	int ret, error;
 	int days = 0, percentage = 0;
-	uint64_t value = 0;
+	uint64_t value = 0, amount = 0;
 	py_zfs_pool_t *p = (py_zfs_pool_t *)self;
 	py_zfs_error_t err;
 	zpool_ddt_prune_unit_t unit = ZPOOL_DDT_PRUNE_NONE;
@@ -391,14 +391,16 @@ PyObject *py_zfs_pool_ddt_prune(PyObject *self,
 	if (percentage != 0) {
 		unit = ZPOOL_DDT_PRUNE_PERCENTAGE;
 		value = percentage;
+		amount = value;
 	} else if (days != 0) {
 		unit = ZPOOL_DDT_PRUNE_AGE;
 		value = days;
+		amount = value * 86400;
 	}
 
 	Py_BEGIN_ALLOW_THREADS
 	PY_ZFS_LOCK(p->pylibzfsp);
-	ret = zpool_ddt_prune(p->zhp, unit, value);
+	ret = zpool_ddt_prune(p->zhp, unit, amount);
 	if (ret)
 		py_get_zfs_error(p->pylibzfsp->lzh, &err);
 	PY_ZFS_UNLOCK(p->pylibzfsp);
